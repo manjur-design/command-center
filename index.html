@@ -4,125 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Command Center</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="topbar">
-    <h1>Command Center</h1>
-    <nav>
-      <a class="active" href="#today">Today</a>
-      <a href="#meetings">Meetings</a>
-      <a href="#social">Social</a>
-      <a href="#money">Money</a>
-      <a href="#clients">Clients</a>
-      <a href="#projects">Projects</a>
-      <a href="#team">Team</a>
-      <a href="#tools">Tools</a>
-      <a href="#plans">Plans</a>
-    </nav>
-    <p class="note">Sample data only. Real data connects later.</p>
-  </div>
-
-  <main>
-    <section class="card wide" id="today">
-      <header class="yellow"><h2>Today</h2><p>Every task has a time slot</p></header>
-      <div class="body">
-        <ul class="slots" id="todayList"></ul>
-        <form id="addTask" class="inline">
-          <input id="taskText" placeholder="Add a micro task" required>
-          <input id="taskTime" type="time" required>
-          <button>Add</button>
-        </form>
+  <aside class="side">
+    <div class="brand"><span class="dot"></span>Command</div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="cur" role="group" aria-label="Currency">
+        <button type="button" data-cur="USD">USD</button>
+        <button type="button" data-cur="BDT">BDT</button>
       </div>
-    </section>
+      <button type="button" class="link" id="reset">Reset sample data</button>
+    </div>
+  </aside>
 
-    <section class="card" id="meetings">
-      <header class="cyan"><h2>Meetings</h2><p>Meetings and get-togethers</p></header>
-      <div class="body"><ul id="meetingList"></ul></div>
-    </section>
-
-    <section class="card" id="social">
-      <header class="pink"><h2>Social</h2><p>Daily post queue</p></header>
-      <div class="body">
-        <p class="label">Profiles</p>
-        <p><span class="tag">LinkedIn</span> <span class="tag">X</span> <span class="tag">Behance</span></p>
-        <p class="label">Today's post</p>
-        <div class="post">
-          <strong>Sample design preview</strong>
-          <p>Sample caption, no links.</p>
-          <p class="small">First comment: Behance link</p>
-          <button class="ok">Approve</button>
-        </div>
+  <main class="main">
+    <header class="top">
+      <div>
+        <p class="date" id="dateLine"></p>
+        <h1 id="greeting"></h1>
       </div>
-    </section>
+      <form id="capture" class="capture">
+        <input id="captureText" placeholder="Capture a thought, task or idea…" autocomplete="off">
+        <button class="btn dark">Capture</button>
+      </form>
+    </header>
 
-    <section class="card" id="money">
-      <header class="green"><h2>Money</h2><p>Sample figures</p></header>
-      <div class="body">
-        <div class="cur"><button type="button" data-cur="USD" class="on">$ USD</button><button type="button" data-cur="BDT">৳ BDT</button></div>
-        <p class="big"><span id="netWorth"></span> <span class="small">net worth</span></p>
-        <p class="small">Investments: <span id="investments"></span></p>
-        <p class="small" id="rateNote"></p>
-        <form id="addMoney" class="inline">
-          <select id="mType"><option>Income</option><option>Expense</option></select>
-          <input id="mAmt" type="number" placeholder="Amount" required>
-          <button>Add</button>
-        </form>
-        <ul id="moneyList"></ul>
-      </div>
-    </section>
-
-    <section class="card" id="clients">
-      <header class="cyan"><h2>Clients</h2><p>Waiting, running, directory</p></header>
-      <div class="body">
-        <p class="label">Waiting</p>
-        <ul id="waiting"></ul>
-        <p class="label">Running</p>
-        <ul id="running"></ul>
-      </div>
-    </section>
-
-    <section class="card" id="projects">
-      <header class="orange"><h2>Projects</h2><p>Client and own work</p></header>
-      <div class="body">
-        <p class="label">Client projects</p>
-        <ul><li>Sample brand identity <span class="tag">Client A</span></li></ul>
-        <p class="label">Portfolio and R&amp;D</p>
-        <ul><li>Sample case study</li></ul>
-      </div>
-    </section>
-
-    <section class="card" id="team">
-      <header class="yellow"><h2>Team and contractors</h2><p>Private, needs login later</p></header>
-      <div class="body">
-        <ul>
-          <li>Sample contractor <span class="tag">Payment due</span></li>
-          <li>Sample past collaborator <span class="tag">Past</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="card" id="tools">
-      <header class="pink"><h2>Tools</h2><p>Plan, cost, email</p></header>
-      <div class="body">
-        <ul>
-          <li>Sample tool · Pro · $20/mo · work email</li>
-          <li>Sample tool 2 · Free · personal email</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="card" id="plans">
-      <header class="green"><h2>Plans</h2><p>Future plans split into daily tasks</p></header>
-      <div class="body">
-        <p class="label">Room renovation</p>
-        <p class="small">Next: sample step</p>
-        <p class="label">Post 5 case studies</p>
-        <p class="small">Sample dates: 15, 18, 21, 24, 27 Dec</p>
-      </div>
-    </section>
+    <div id="page"></div>
+    <p class="foot">Sample data, saved in this browser. Real data connects later.</p>
   </main>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js"></script>
 </body>
 </html>
