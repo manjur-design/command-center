@@ -13,6 +13,11 @@
   </header>
 
   <main>
+    <section id="clients-section">
+      <h2>Clients and Projects</h2>
+      <ul id="clients"><li>Loading...</li></ul>
+    </section>
+
     <section>
       <h2>Work</h2>
       <ul>
@@ -56,5 +61,40 @@
       </ul>
     </section>
   </main>
+
+  <script>
+    // Data comes from the Cloudflare Worker, which reads Notion.
+    const WORKER_URL = "https://command-center.manjur-tools.workers.dev/";
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    fetch(WORKER_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error("Request failed");
+        return res.json();
+      })
+      .then((rows) => {
+        const list = document.getElementById("clients");
+        if (!rows.length) {
+          list.innerHTML = "<li>No clients or projects yet.</li>";
+          return;
+        }
+        list.innerHTML = rows
+          .map((r) => {
+            const due = r.due ? ` · due ${escapeHtml(r.due)}` : "";
+            const status = r.status ? ` [${escapeHtml(r.status)}]` : "";
+            const next = r.nextStep ? `<br><small>Next: ${escapeHtml(r.nextStep)}</small>` : "";
+            return `<li><strong>${escapeHtml(r.name)}</strong>${status}${due}${next}</li>`;
+          })
+          .join("");
+      })
+      .catch(() => {
+        document.getElementById("clients").innerHTML = "<li>Could not load clients right now.</li>";
+      });
+  </script>
 </body>
 </html>
