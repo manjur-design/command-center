@@ -7,63 +7,71 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
+  <div class="topbar">
     <h1>Command Center</h1>
-    <p class="sub">Design with sample data. Real Notion data comes later.</p>
-  </header>
+    <nav>
+      <a class="active" href="#">Home</a>
+      <a href="#work">Work</a>
+      <a href="#money">Money</a>
+      <a href="#personal">Personal</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </div>
 
   <main>
-    <section>
-      <h2>Work</h2>
-      <h3>Clients and projects</h3>
-      <ul id="clients"></ul>
-      <h3>Today's focus</h3>
-      <p class="open">Sample: first client deadline is 20 Dec.</p>
+    <section class="card" id="work">
+      <header class="cyan"><h2>Work</h2><p>Sample clients and projects</p></header>
+      <div class="body">
+        <ul id="clients"></ul>
+      </div>
     </section>
 
-    <section>
-      <h2>Money</h2>
-      <ul>
-        <li>Sample: 2 invoices open</li>
-        <li>Sample: monthly spending summary</li>
-      </ul>
+    <section class="card" id="money">
+      <header class="yellow"><h2>Money</h2><p>Sample figures</p></header>
+      <div class="body">
+        <ul>
+          <li>Open invoices: <span class="tag">2</span></li>
+          <li>Monthly spending summary</li>
+        </ul>
+      </div>
     </section>
 
-    <section>
-      <h2>Personal</h2>
-      <ul>
-        <li>Sample: room renovation next step</li>
-        <li>Sample: routine and health check-in</li>
-      </ul>
+    <section class="card" id="personal">
+      <header class="orange"><h2>Personal</h2><p>Sample routine</p></header>
+      <div class="body">
+        <ul>
+          <li>Room renovation: next step</li>
+          <li>Routine and health check-in</li>
+        </ul>
+      </div>
     </section>
 
-    <section>
-      <h2>Notes</h2>
-      <p class="quote">"Sample daily quote goes here."</p>
-      <h3>Book note</h3>
-      <p>Sample lesson from a favourite book.</p>
-      <h3>Newsletter digest</h3>
-      <p>Sample key point, no ads.</p>
+    <section class="card" id="notes">
+      <header class="pink"><h2>Notes</h2><p>Sample daily items</p></header>
+      <div class="body">
+        <p class="quote">"Sample daily quote goes here."</p>
+        <p><strong>Book note:</strong> sample lesson from a favourite book.</p>
+        <p><strong>Newsletter:</strong> sample key point, no ads.</p>
+      </div>
     </section>
 
-    <section class="skipped">
-      <h2>Skipped for now</h2>
-      <ul>
-        <li>Weird knowledge (fun, but not needed yet)</li>
-      </ul>
+    <section class="card skipped" id="later">
+      <header class="green"><h2>Later</h2><p>Parked for now</p></header>
+      <div class="body">
+        <ul><li>Weird knowledge (fun, not needed yet)</li></ul>
+      </div>
     </section>
   </main>
 
   <script>
     // Sample data only. Replace with Notion data later.
     const sampleClients = [
-      { name: "Sample Client A", status: "Active", nextStep: "Send brand moodboard", due: "2026-12-20" },
-      { name: "Sample Lead B", status: "Lead", nextStep: "Follow-up call", due: "2026-12-22" }
+      { name: "Sample Client A", status: "Active", nextStep: "Send brand moodboard", due: "20 Dec" },
+      { name: "Sample Lead B", status: "Lead", nextStep: "Follow-up call", due: "22 Dec" }
     ];
 
-    const list = document.getElementById("clients");
-    list.innerHTML = sampleClients
-      .map((c) => `<li><strong>${c.name}</strong> [${c.status}] · due ${c.due}<br><small>Next: ${c.nextStep}</small></li>`)
+    document.getElementById("clients").innerHTML = sampleClients
+      .map((c) => `<li><strong>${c.name}</strong> <span class="tag">${c.status}</span><br><small>Next: ${c.nextStep} · due ${c.due}</small></li>`)
       .join("");
   </script>
 </body>

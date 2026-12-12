@@ -5,58 +5,89 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: #f6f6f4;
-  color: #1d1d1b;
-  line-height: 1.5;
+  color: #111;
+  background: #fffbe9;
 }
 
-header {
-  padding: 2rem 1.5rem 1rem;
-  max-width: 960px;
-  margin: 0 auto;
+.topbar {
+  background: linear-gradient(90deg, #ff6b9a, #ffb27a 60%, #fff27a);
+  border-bottom: 3px solid #111;
+  padding: 1.25rem 1.5rem;
 }
 
-h1 {
-  margin: 0;
+.topbar h1 {
+  margin: 0 0 0.75rem;
   font-size: 1.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
-.sub {
-  margin: 0.25rem 0 0;
-  color: #6b6b66;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.35rem 0.9rem;
+  border: 2px solid #111;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+nav a.active {
+  background: #111;
+  color: #fff;
 }
 
 main {
-  max-width: 960px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 0 1.5rem 3rem;
+  padding: 1.5rem;
   display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
 }
 
-section {
-  background: #ffffff;
-  border: 1px solid #e3e3df;
-  border-radius: 10px;
-  padding: 1.25rem;
+.card {
+  background: #fff;
+  border: 3px solid #111;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #111;
+  overflow: hidden;
 }
 
-section.skipped {
-  background: transparent;
-  border-style: dashed;
+.card header {
+  padding: 0.85rem 1rem;
+  border-bottom: 3px solid #111;
 }
 
-h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.1rem;
+.card header h2 {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-h3 {
-  margin: 1rem 0 0.25rem;
-  font-size: 0.95rem;
-  color: #4a4a46;
+.card header p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.75;
 }
+
+.card .body {
+  padding: 1rem;
+}
+
+.cyan { background: #6ff3f3; }
+.yellow { background: #fff27a; }
+.pink { background: #ff4f9a; color: #111; }
+.green { background: #7dff8a; }
+.orange { background: #ffb27a; }
 
 ul {
   margin: 0;
@@ -64,16 +95,26 @@ ul {
 }
 
 li {
-  margin: 0.35rem 0;
+  margin: 0.4rem 0;
 }
 
-.open {
-  margin: 0.5rem 0 0;
-  font-size: 0.9rem;
-  color: #8a5a00;
+.tag {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 2px solid #111;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #fff;
 }
 
 .quote {
   font-style: italic;
-  margin: 0.25rem 0;
+  margin: 0 0 0.75rem;
+}
+
+.skipped {
+  box-shadow: none;
+  border-style: dashed;
+  background: transparent;
 }
