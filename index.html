@@ -9,49 +9,41 @@
 <body>
   <header>
     <h1>Command Center</h1>
-    <p class="sub">First draft. Placeholder content only.</p>
+    <p class="sub">Design with sample data. Real Notion data comes later.</p>
   </header>
 
   <main>
-    <section id="clients-section">
-      <h2>Clients and Projects</h2>
-      <ul id="clients"><li>Loading...</li></ul>
-    </section>
-
     <section>
       <h2>Work</h2>
-      <ul>
-        <li>Clients and active projects</li>
-        <li>Leads and follow-ups</li>
-        <li>Social posts</li>
-      </ul>
-      <p class="open">Open question: what to see first each morning (deadlines or follow-ups)</p>
+      <h3>Clients and projects</h3>
+      <ul id="clients"></ul>
+      <h3>Today's focus</h3>
+      <p class="open">Sample: first client deadline is 20 Dec.</p>
     </section>
 
     <section>
       <h2>Money</h2>
       <ul>
-        <li>Income and invoices</li>
-        <li>Spending</li>
+        <li>Sample: 2 invoices open</li>
+        <li>Sample: monthly spending summary</li>
       </ul>
     </section>
 
     <section>
       <h2>Personal</h2>
       <ul>
-        <li>Room renovation</li>
-        <li>Routine and health</li>
+        <li>Sample: room renovation next step</li>
+        <li>Sample: routine and health check-in</li>
       </ul>
     </section>
 
     <section>
       <h2>Notes</h2>
-      <ul>
-        <li>Book notes: one lesson a day from favourite books</li>
-        <li>Daily quote</li>
-        <li>Memory wall: thoughts and ideas to keep</li>
-        <li>Newsletter digest: key points only, no ads</li>
-      </ul>
+      <p class="quote">"Sample daily quote goes here."</p>
+      <h3>Book note</h3>
+      <p>Sample lesson from a favourite book.</p>
+      <h3>Newsletter digest</h3>
+      <p>Sample key point, no ads.</p>
     </section>
 
     <section class="skipped">
@@ -63,38 +55,16 @@
   </main>
 
   <script>
-    // Data comes from the Cloudflare Worker, which reads Notion.
-    const WORKER_URL = "https://command-center.manjur-tools.workers.dev/";
+    // Sample data only. Replace with Notion data later.
+    const sampleClients = [
+      { name: "Sample Client A", status: "Active", nextStep: "Send brand moodboard", due: "2026-12-20" },
+      { name: "Sample Lead B", status: "Lead", nextStep: "Follow-up call", due: "2026-12-22" }
+    ];
 
-    function escapeHtml(text) {
-      const div = document.createElement("div");
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    fetch(WORKER_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error("Request failed");
-        return res.json();
-      })
-      .then((rows) => {
-        const list = document.getElementById("clients");
-        if (!rows.length) {
-          list.innerHTML = "<li>No clients or projects yet.</li>";
-          return;
-        }
-        list.innerHTML = rows
-          .map((r) => {
-            const due = r.due ? ` · due ${escapeHtml(r.due)}` : "";
-            const status = r.status ? ` [${escapeHtml(r.status)}]` : "";
-            const next = r.nextStep ? `<br><small>Next: ${escapeHtml(r.nextStep)}</small>` : "";
-            return `<li><strong>${escapeHtml(r.name)}</strong>${status}${due}${next}</li>`;
-          })
-          .join("");
-      })
-      .catch(() => {
-        document.getElementById("clients").innerHTML = "<li>Could not load clients right now.</li>";
-      });
+    const list = document.getElementById("clients");
+    list.innerHTML = sampleClients
+      .map((c) => `<li><strong>${c.name}</strong> [${c.status}] · due ${c.due}<br><small>Next: ${c.nextStep}</small></li>`)
+      .join("");
   </script>
 </body>
 </html>
