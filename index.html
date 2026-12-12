@@ -4,75 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Command Center</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <div class="topbar">
     <h1>Command Center</h1>
     <nav>
-      <a class="active" href="#">Home</a>
-      <a href="#work">Work</a>
+      <a class="active" href="#today">Today</a>
+      <a href="#meetings">Meetings</a>
+      <a href="#social">Social</a>
       <a href="#money">Money</a>
-      <a href="#personal">Personal</a>
-      <a href="#notes">Notes</a>
+      <a href="#clients">Clients</a>
+      <a href="#projects">Projects</a>
+      <a href="#team">Team</a>
+      <a href="#tools">Tools</a>
+      <a href="#plans">Plans</a>
     </nav>
+    <p class="note">Sample data only. Real data connects later.</p>
   </div>
 
   <main>
-    <section class="card" id="work">
-      <header class="cyan"><h2>Work</h2><p>Sample clients and projects</p></header>
+    <section class="card wide" id="today">
+      <header class="yellow"><h2>Today</h2><p>Every task has a time slot</p></header>
       <div class="body">
-        <ul id="clients"></ul>
+        <ul class="slots" id="todayList"></ul>
+        <form id="addTask" class="inline">
+          <input id="taskText" placeholder="Add a micro task" required>
+          <input id="taskTime" type="time" required>
+          <button>Add</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="meetings">
+      <header class="cyan"><h2>Meetings</h2><p>Meetings and get-togethers</p></header>
+      <div class="body"><ul id="meetingList"></ul></div>
+    </section>
+
+    <section class="card" id="social">
+      <header class="pink"><h2>Social</h2><p>Daily post queue</p></header>
+      <div class="body">
+        <p class="label">Profiles</p>
+        <p><span class="tag">LinkedIn</span> <span class="tag">X</span> <span class="tag">Behance</span></p>
+        <p class="label">Today's post</p>
+        <div class="post">
+          <strong>Sample design preview</strong>
+          <p>Sample caption, no links.</p>
+          <p class="small">First comment: Behance link</p>
+          <button class="ok">Approve</button>
+        </div>
       </div>
     </section>
 
     <section class="card" id="money">
-      <header class="yellow"><h2>Money</h2><p>Sample figures</p></header>
+      <header class="green"><h2>Money</h2><p>Sample figures</p></header>
+      <div class="body">
+        <p class="big">$12,400 <span class="small">net worth</span></p>
+        <p class="small">Investments: $3,200 sample</p>
+        <form id="addMoney" class="inline">
+          <select id="mType"><option>Income</option><option>Expense</option></select>
+          <input id="mAmt" type="number" placeholder="Amount" required>
+          <button>Add</button>
+        </form>
+        <ul id="moneyList"></ul>
+      </div>
+    </section>
+
+    <section class="card" id="clients">
+      <header class="cyan"><h2>Clients</h2><p>Waiting, running, directory</p></header>
+      <div class="body">
+        <p class="label">Waiting</p>
+        <ul id="waiting"></ul>
+        <p class="label">Running</p>
+        <ul id="running"></ul>
+      </div>
+    </section>
+
+    <section class="card" id="projects">
+      <header class="orange"><h2>Projects</h2><p>Client and own work</p></header>
+      <div class="body">
+        <p class="label">Client projects</p>
+        <ul><li>Sample brand identity <span class="tag">Client A</span></li></ul>
+        <p class="label">Portfolio and R&amp;D</p>
+        <ul><li>Sample case study</li></ul>
+      </div>
+    </section>
+
+    <section class="card" id="team">
+      <header class="yellow"><h2>Team and contractors</h2><p>Private, needs login later</p></header>
       <div class="body">
         <ul>
-          <li>Open invoices: <span class="tag">2</span></li>
-          <li>Monthly spending summary</li>
+          <li>Sample contractor <span class="tag">Payment due</span></li>
+          <li>Sample past collaborator <span class="tag">Past</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="card" id="personal">
-      <header class="orange"><h2>Personal</h2><p>Sample routine</p></header>
+    <section class="card" id="tools">
+      <header class="pink"><h2>Tools</h2><p>Plan, cost, email</p></header>
       <div class="body">
         <ul>
-          <li>Room renovation: next step</li>
-          <li>Routine and health check-in</li>
+          <li>Sample tool · Pro · $20/mo · work email</li>
+          <li>Sample tool 2 · Free · personal email</li>
         </ul>
       </div>
     </section>
 
-    <section class="card" id="notes">
-      <header class="pink"><h2>Notes</h2><p>Sample daily items</p></header>
+    <section class="card" id="plans">
+      <header class="green"><h2>Plans</h2><p>Future plans split into daily tasks</p></header>
       <div class="body">
-        <p class="quote">"Sample daily quote goes here."</p>
-        <p><strong>Book note:</strong> sample lesson from a favourite book.</p>
-        <p><strong>Newsletter:</strong> sample key point, no ads.</p>
-      </div>
-    </section>
-
-    <section class="card skipped" id="later">
-      <header class="green"><h2>Later</h2><p>Parked for now</p></header>
-      <div class="body">
-        <ul><li>Weird knowledge (fun, not needed yet)</li></ul>
+        <p class="label">Room renovation</p>
+        <p class="small">Next: sample step</p>
+        <p class="label">Post 5 case studies</p>
+        <p class="small">Sample dates: 15, 18, 21, 24, 27 Dec</p>
       </div>
     </section>
   </main>
 
-  <script>
-    // Sample data only. Replace with Notion data later.
-    const sampleClients = [
-      { name: "Sample Client A", status: "Active", nextStep: "Send brand moodboard", due: "20 Dec" },
-      { name: "Sample Lead B", status: "Lead", nextStep: "Follow-up call", due: "22 Dec" }
-    ];
-
-    document.getElementById("clients").innerHTML = sampleClients
-      .map((c) => `<li><strong>${c.name}</strong> <span class="tag">${c.status}</span><br><small>Next: ${c.nextStep} · due ${c.due}</small></li>`)
-      .join("");
-  </script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
