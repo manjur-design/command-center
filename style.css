@@ -104,3 +104,7 @@ button {
   cursor: pointer;
 }
 button.ok { background: #7dff8a; color: #111; margin-top: 0.4rem; }
+
+.cur { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; }
+.cur button { background: #fff; color: #111; }
+.cur button.on { background: #111; color: #fff; }

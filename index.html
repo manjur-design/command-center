@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Command Center</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <div class="topbar">
@@ -59,8 +59,10 @@
     <section class="card" id="money">
       <header class="green"><h2>Money</h2><p>Sample figures</p></header>
       <div class="body">
-        <p class="big">$12,400 <span class="small">net worth</span></p>
-        <p class="small">Investments: $3,200 sample</p>
+        <div class="cur"><button type="button" data-cur="USD" class="on">$ USD</button><button type="button" data-cur="BDT">৳ BDT</button></div>
+        <p class="big"><span id="netWorth"></span> <span class="small">net worth</span></p>
+        <p class="small">Investments: <span id="investments"></span></p>
+        <p class="small" id="rateNote"></p>
         <form id="addMoney" class="inline">
           <select id="mType"><option>Income</option><option>Expense</option></select>
           <input id="mAmt" type="number" placeholder="Amount" required>
@@ -121,6 +123,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
